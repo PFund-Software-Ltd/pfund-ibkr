@@ -1,0 +1,29 @@
+[project]
+name = "pfund-ibkr"
+version = "0.1.0"
+description = "Official IBKR trading venue plugin for `pfund`, can be used as a standalone IBKR trading API client built on pfund-blocks."
+readme = "README.md"
+authors = [
+    { name = "softwareentrepreneer", email = "softwareentrepreneer+pfund-ibkr@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pfund-blocks>=0.0.2",
+]
+
+[project.entry-points."pfund.venues"]
+ibkr = "pfund_ibkr:InteractiveBrokers"
+
+[tool.uv]
+# FIXME: set it back to "14 days" when the package is stable
+exclude-newer = "0 days"
+exclude-newer-package = { uv_build = false, pfund-blocks = false }
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest]
+strict_markers = true
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
