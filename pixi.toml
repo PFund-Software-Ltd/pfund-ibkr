@@ -36,7 +36,7 @@ scripts = ["scripts/link-venv.sh"]
 
 [pypi-dependencies]
 pfund-blocks = ">=0.0.8"
-pfund-ibapi = ">=10.50.2,<10.51"
+pfund-ibapi = "==10.50.2.post1"
 
 [feature.optional.pypi-dependencies]
 # pfeed-ibkr = ">=0.0.1"
@@ -45,7 +45,7 @@ pfeed-ibkr = { path = "../../../pfeed/sources/pfeed-ibkr", editable = true }  # 
 [feature.dev.pypi-dependencies]
 pfund-ibkr = { path = ".", editable = true }
 pfund-blocks = { path = "../../../pfund-blocks", editable = true }  # TEMP
-afterpython = ">=0.5.6"
+afterpython = ">=0.6.1"
 
 [feature.test.pypi-dependencies]
 pfund-ibkr = { path = ".", editable = true }

@@ -9,11 +9,16 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "pfund-blocks>=0.0.8",
-    "pfund-ibapi>=10.50.2,<10.51",
+    "pfund-ibapi==10.50.2.post1",
 ]
 
 [project.optional-dependencies]
 # data = ["pfeed-ibkr>=0.0.1"]
+
+[dependency-groups]
+dev = [
+    "afterpython[marimo]>=0.6.1",
+]
 
 [project.entry-points."pfund.venues"]
 ibkr = "pfund_ibkr:InteractiveBrokers"
